@@ -126,9 +126,14 @@ enum ALT_SDM_MBOX_RESP_CODE {
 #define MBOX_GET_USERCODE		19
 #define MBOX_QSPI_OPEN		50
 #define MBOX_QSPI_CLOSE		51
+#define MBOX_QSPI_SET_CS	52
+#define MBOX_QSPI_ERASE		56
+#define MBOX_QSPI_WRITE		57
+#define MBOX_QSPI_READ		58
 #define MBOX_QSPI_DIRECT	59
 #define MBOX_REBOOT_HPS		71
 #define MBOX_HPS_STAGE_NOTIFY		93
+#define MBOX_QSPI_GET_DEVICE_INFO	116
 
 /* Mailbox registers */
 #define MBOX_CIN			0	/* command valid offset */

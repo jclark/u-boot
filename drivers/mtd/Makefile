@@ -21,6 +21,7 @@ mtd-$(CONFIG_HBMC_AM654) += hbmc-am654.o
 # U-Boot build
 ifeq ($(CONFIG_XPL_BUILD)$(CONFIG_TPL_BUILD),)
 
+mtd-$(CONFIG_SOCFPGA_SDM_FLASH) += socfpga_sdm_flash.o
 ifneq ($(mtd-y),)
 obj-y += mtd.o
 endif
