@@ -5,3 +5,7 @@
 #
 
 obj-y	:= socfpga.o
+
+ifndef CONFIG_XPL_BUILD
+obj-$(CONFIG_OF_BOARD_SETUP) += qspi.o
+endif
