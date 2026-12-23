@@ -1,6 +1,8 @@
 #include <configs/socfpga_agilex5_defconfig>
 
 CONFIG_DEFAULT_DEVICE_TREE="socfpga_agilex5_de25_nano"
+CONFIG_SPL_STACK=0x71000
+CONFIG_BLOBLIST_ADDR=0x72000
 CONFIG_MMC_SPEED_MODE_SET=y
 # CONFIG_ISO_PARTITION is not set
 # CONFIG_EFI_PARTITION is not set
