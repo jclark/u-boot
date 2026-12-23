@@ -123,6 +123,7 @@
 #if IS_ENABLED(CONFIG_ARCH_SOCFPGA_AGILEX5)
 
 #define CFG_EXTRA_ENV_SETTINGS \
+	"fdtfile=" CONFIG_DEFAULT_FDT_FILE "\0" \
 	"kernel_addr_r=0x82000000\0" \
 	"fdt_addr_r=0x86000000\0" \
 	"qspiscriptaddr=0x02110000\0" \
@@ -155,6 +156,7 @@
 #else
 
 #define CFG_EXTRA_ENV_SETTINGS \
+	"fdtfile=" CONFIG_DEFAULT_FDT_FILE "\0" \
 	"kernel_addr_r=0x2000000\0" \
 	"fdt_addr_r=0x6000000\0" \
 	"qspiscriptaddr=0x02110000\0" \
