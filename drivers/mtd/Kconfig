@@ -214,6 +214,14 @@ config ALTERA_QSPI
 	  NOR flash to parallel flash interface. Please find details on the
 	  "Embedded Peripherals IP User Guide" of Altera.
 
+config SOCFPGA_SDM_FLASH
+	bool "QSPI flash owned by the SoCFPGA Secure Device Manager"
+	depends on ARCH_SOCFPGA_SOC64 && SPL_ATF && DM_MTD
+	help
+	  This enables access to the QSPI flash of SoC64 devices through the
+	  mailbox of the Secure Device Manager (SDM), for designs in which the
+	  SDM does not hand the QSPI controller to the HPS.
+
 config RENESAS_RPC_HF
 	bool "Renesas R-Car Gen3 RPC HyperFlash driver"
 	depends on RCAR_64 && DM_MTD
