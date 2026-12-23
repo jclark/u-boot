@@ -5,3 +5,7 @@
 #
 
 obj-y	:= socfpga.o
+
+ifndef CONFIG_XPL_BUILD
+obj-$(CONFIG_OF_SYSTEM_SETUP) += phy_address.o
+endif
