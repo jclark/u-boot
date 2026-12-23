@@ -23,7 +23,7 @@
 
 	chosen {
 		stdout-path = "serial0:115200n8";
-		u-boot,spl-boot-order = &mmc,&flash0,&nand,"/memory";
+		u-boot,spl-boot-order = &mmc;
 	};
 };
 
@@ -96,7 +96,7 @@
 };
 
 &qspi {
-	status = "okay";
+	status = "disabled";
 };
 
 &nand {
