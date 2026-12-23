@@ -348,8 +348,9 @@ void cadence_qspi_apb_controller_init(struct cadence_spi_priv *priv)
 	writel(0, priv->regbase + CQSPI_REG_RD_INSTR);
 
 	/* Reset the PHY delay lines */
-	writel(CQSPI_REG_PHY_CONFIG_RESET_FLD_MASK,
-	       priv->regbase + CQSPI_REG_PHY_CONFIG);
+	if (!(priv->quirks & CQSPI_NO_PHY))
+		writel(CQSPI_REG_PHY_CONFIG_RESET_FLD_MASK,
+		       priv->regbase + CQSPI_REG_PHY_CONFIG);
 
 	/* Disable the DQS and clear the read capture delay */
 	reg = readl(priv->regbase + CQSPI_REG_RD_DATA_CAPTURE);

@@ -11,6 +11,11 @@
 #include <linux/mtd/spi-nor.h>
 #include <spi-mem.h>
 
+/* Quirks */
+#define CQSPI_DISABLE_STIG_MODE		BIT(0)
+#define CQSPI_DMA_MODE			BIT(1)
+#define CQSPI_NO_PHY			BIT(2)
+
 #define CQSPI_IS_ADDR(cmd_len)		(cmd_len > 1 ? 1 : 0)
 
 #define CQSPI_NO_DECODER_MAX_CS		4
