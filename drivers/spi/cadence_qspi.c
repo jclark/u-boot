@@ -243,6 +243,14 @@ static int cadence_spi_probe(struct udevice *bus)
 	if (ret)
 		return ret;
 
+	/*
+	 * SPL records a clock rate only if the Secure Device Manager handed the
+	 * controller to the HPS. Otherwise any register access would abort.
+	 */
+	if (IS_ENABLED(CONFIG_ARCH_SOCFPGA_SOC64) &&
+	    !cm_get_qspi_controller_clk_hz())
+		return -ENODEV;
+
 	if (priv->ref_clk_hz == 0) {
 		ret = clk_get_by_index(bus, 0, &clk);
 		if (ret) {
