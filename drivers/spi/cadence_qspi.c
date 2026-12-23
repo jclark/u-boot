@@ -27,10 +27,6 @@
 #define CQSPI_READ			2
 #define CQSPI_WRITE			3
 
-/* Quirks */
-#define CQSPI_DISABLE_STIG_MODE		BIT(0)
-#define CQSPI_DMA_MODE			BIT(1)
-
 #define CQSPI_RESET_DELAY_US		10
 
 __weak int cadence_qspi_apb_dma_read(struct cadence_spi_priv *priv,
@@ -483,7 +479,7 @@ static const struct dm_spi_ops cadence_spi_ops = {
 };
 
 static const struct cqspi_driver_platdata cdns_qspi = {
-	.quirks = CQSPI_DISABLE_STIG_MODE,
+	.quirks = CQSPI_DISABLE_STIG_MODE | CQSPI_NO_PHY,
 };
 
 static const struct cqspi_driver_platdata cdns_xilinx_qspi = {
