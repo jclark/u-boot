@@ -107,6 +107,15 @@ void board_init_f(ulong dummy)
 		}
 	}
 
+	/*
+	 * The first 1 MiB of DRAM is secure and BL31 is loaded there. Make the
+	 * SD controller's DMA secure so that it can write to it. The
+	 * socfpga-smmu-secure-config node undoes this after loading.
+	 */
+	if (IS_ENABLED(CONFIG_SPL_MMC) && IS_ENABLED(CONFIG_SPL_ATF))
+		writel(SYSMGR_SOC64_SDMMC_STREAM_CTRL_SECURE,
+		       socfpga_get_sysmgr_addr() + SYSMGR_SOC64_SDMMC_STREAM_CTRL);
+
 	if (IS_ENABLED(CONFIG_CADENCE_QSPI))
 		mbox_qspi_open();
 
