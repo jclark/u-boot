@@ -27,6 +27,24 @@ static void sysmgr_config_usb3(void)
 				SET_USB3_MISC_CTRL_REG0_PORT_OVR_CURR_BIT_1);
 	writel(reg_val, socfpga_get_sysmgr_addr() + SYSMGR_SOC64_USB3_MISC_CTRL_REG0);
 }
+
+/*
+ * The SD/eMMC and NAND controllers share one combo PHY. Connect it to the
+ * controller that the handoff selects.
+ */
+static void sysmgr_config_combophy(void)
+{
+	u32 peri;
+
+	if (socfpga_handoff_read((void *)SOC64_HANDOFF_PERI, &peri,
+				 SOC64_HANDOFF_PERI_LEN))
+		return;
+
+	writel(peri & SOC64_HANDOFF_COMBOPHY_SEL_MASK ?
+	       SYSMGR_SOC64_COMBOPHY_DFISEL_NAND :
+	       SYSMGR_SOC64_COMBOPHY_DFISEL_SDMMC,
+	       socfpga_get_sysmgr_addr() + SYSMGR_SOC64_COMBOPHY_DFISEL);
+}
 #endif
 
 /*
@@ -39,6 +57,7 @@ void sysmgr_pinmux_init(void)
 
 #if IS_ENABLED(CONFIG_ARCH_SOCFPGA_AGILEX5)
 	sysmgr_config_usb3();
+	sysmgr_config_combophy();
 #endif
 }
 
